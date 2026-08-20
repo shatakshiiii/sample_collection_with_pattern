@@ -32,11 +32,11 @@
     - name: Extract the matching airport from the list of all airports
       ansible.builtin.set_fact:
         airport_details: "{{ contents.list | selectattr('iata', 'equalto', airport_code) | first }}"
-      ignore_errors: true
+      failed_when: false
 
     - name: Handle airport code not found
       ansible.builtin.fail:
-        msg: "Airport code '{{ airport_code }}' could not be found."
+        msg: Airport code '{{ airport_code }}' could not be found.
       when: airport_details is not defined
 
     - name: Retrieve weather information using the latitude and longitude
